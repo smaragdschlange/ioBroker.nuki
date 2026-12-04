@@ -16,6 +16,7 @@ var crypto      = require('crypto');
 var xsalsa      = require('xsalsa20');
 var nacl        = require('tweetnacl'); // cryptographic functions
 var buffer      = require("buffer");
+var { registerUsedResource } = require('./lib/usedResources');
 // nacl.utils      = require('tweetnacl-util'); // encoding & decoding 
 // var nsecret     = require('tweetnacl.secret');
 
@@ -1396,7 +1397,9 @@ function initServer(_ip, _port) {
     });
 
     // start the server
-    app.listen(_port, _ip);
+    app.listen(_port, _ip, () => {
+        registerUsedResource(adapter, 'tcpPort', _ip ? { port: Number(_port), bind: _ip } : { port: Number(_port) }).catch(() => {});
+    });
     adapter.log.info(`Server listening to http://${_ip}:${_port}`);
 }
 

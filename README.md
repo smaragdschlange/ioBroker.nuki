@@ -86,6 +86,9 @@ When updating to 2.x the token has to be entered again.
 
 ## Changelog
 
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The used callback port is reported to js-controller 8, which warns when a port is used twice
+
 ### 2.0.1
 * (smaragdschlange) update: dependencie updates
 
